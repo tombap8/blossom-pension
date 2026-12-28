@@ -10,11 +10,12 @@ document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('clic
 (function(){
  const slider=document.getElementById('heroSlider'); if(!slider) return;
  const slides=[...slider.querySelectorAll('.hero-slide')];
+ const track=document.getElementById('heroTrack');
  const label=document.getElementById('heroLabel'), count=document.getElementById('heroCount'), dotsBox=document.getElementById('heroDots');
  let i=0, timer=null;
  slides.forEach((_,n)=>{const d=document.createElement('button');d.setAttribute('aria-label',(n+1)+'번 배너');d.addEventListener('click',()=>{show(n);restart();});dotsBox.appendChild(d);});
  const dots=[...dotsBox.children];
- function show(n){i=(n+slides.length)%slides.length;slides.forEach((s,k)=>s.classList.toggle('on',k===i));dots.forEach((d,k)=>d.classList.toggle('on',k===i));label.textContent=slides[i].dataset.label;count.textContent=(i+1)+' / '+slides.length;}
+ function show(n){i=(n+slides.length)%slides.length;track.style.transform='translateX(-'+(i*100)+'%)';dots.forEach((d,k)=>d.classList.toggle('on',k===i));label.textContent=slides[i].dataset.label;count.textContent=(i+1)+' / '+slides.length;}
  function restart(){clearInterval(timer);timer=setInterval(()=>show(i+1),4000);}
  document.getElementById('heroPrev').addEventListener('click',()=>{show(i-1);restart();});
  document.getElementById('heroNext').addEventListener('click',()=>{show(i+1);restart();});

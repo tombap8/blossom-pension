@@ -37,8 +37,8 @@ nav.open{display:flex}#menuBtn{display:block}.book{display:none}.split{grid-temp
 
 /* hero banner slider (image check) */
 .hero-slider{position:relative;overflow:hidden;min-height:78vh;padding:0;place-items:end center}
-.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1s ease}
-.hero-slide.on{opacity:1}
+.hero-track{position:absolute;inset:0;display:flex;transition:transform .85s cubic-bezier(.4,0,.2,1)}
+.hero-slide{position:relative;flex:0 0 100%;background-size:cover;background-position:center}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(rgba(30,45,35,.05) 40%,rgba(30,45,35,.48))}
 .hero-copy{position:relative;z-index:2;padding:0 20px 84px;text-shadow:0 2px 14px rgba(0,0,0,.4);font-size:14px}
 .hero-copy h1{font-size:clamp(27px,5.1vw,49px);margin:8px 0}
