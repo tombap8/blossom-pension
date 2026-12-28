@@ -27,5 +27,13 @@ document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('clic
  document.getElementById('heroNext').addEventListener('click',()=>{move(1);restart();});
  slider.addEventListener('mouseenter',()=>clearInterval(timer));
  slider.addEventListener('mouseleave',restart);
+
+ // drag / swipe
+ let dragX=null,dragDX=0;
+ slider.addEventListener('pointerdown',e=>{if(busy||e.target.closest('button,a'))return;dragX=e.clientX;dragDX=0;clearInterval(timer);slider.classList.add('dragging');slider.setPointerCapture(e.pointerId);});
+ slider.addEventListener('pointermove',e=>{if(dragX===null)return;dragDX=e.clientX-dragX;track.style.transition='none';track.style.transform='translateX(calc(-'+(pos*100)+'% + '+dragDX+'px))';});
+ function endDrag(){if(dragX===null)return;const dx=dragDX;dragX=null;dragDX=0;slider.classList.remove('dragging');if(dx<=-50)move(1);else if(dx>=50)move(-1);else render(true);restart();}
+ slider.addEventListener('pointerup',endDrag);
+ slider.addEventListener('pointercancel',endDrag);
  render(false);restart();
 })();
