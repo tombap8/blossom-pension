@@ -97,10 +97,11 @@ nav.open{display:flex}#menuBtn{display:block}.book{display:none}.split{grid-temp
 .room-panel[hidden]{display:none}
 .room-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.03);filter:saturate(.92) brightness(.94);transition:transform 1.2s ease,filter .6s ease}
 .room-shade{position:absolute;inset:0;background:linear-gradient(rgba(24,38,30,0) 42%,rgba(24,38,30,.55))}
-.room-info{position:absolute;left:14px;right:14px;bottom:14px;display:block;padding:18px;border-radius:18px;background:linear-gradient(135deg,rgba(28,44,36,.58),rgba(28,44,36,.34));border:1px solid rgba(255,255,255,.30);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25)}
+.room-info{position:absolute;left:14px;right:14px;bottom:14px;display:block;padding:18px;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,rgba(28,44,36,.58),rgba(28,44,36,.34));border:1px solid rgba(255,255,255,.30);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25)}
 .room-en{display:block;font-size:10.5px;letter-spacing:.24em;opacity:.88}
-.room-name{display:block;font-size:26px;font-weight:800;line-height:1.25;margin:3px 0 5px;white-space:nowrap}
-.room-spec{display:block;font-size:12.5px;line-height:1.55;opacity:.94;white-space:nowrap}
+.room-name{display:block;font-size:23px;font-weight:800;line-height:1.25;margin:3px 0 5px;letter-spacing:-.02em;white-space:nowrap}
+.room-spec{display:block;font-size:12.5px;line-height:1.55;opacity:.94;word-break:keep-all}
+.room-spec>span{display:inline-block}
 .room-more{display:block;max-height:0;opacity:0;transform:translateY(10px);overflow:hidden;transition:max-height .55s ease,opacity .45s ease .12s,transform .45s ease .12s}
 .room-desc{display:block;font-size:13.5px;line-height:1.6;margin-top:10px;opacity:.96}
 .room-price{display:block;font-size:17px;font-weight:800;color:#ffe3ea;margin-top:9px;white-space:nowrap}
