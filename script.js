@@ -2,9 +2,29 @@ const btn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
 if(btn&&nav)btn.addEventListener('click',()=>nav.classList.toggle('open'));
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
  document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
- document.querySelectorAll('#roomGrid > div').forEach(card=>{
-  card.style.display=(b.dataset.filter==='all'||card.dataset.type===b.dataset.filter)?'':'none';});
+ const panels=[...document.querySelectorAll('#roomGrid .room-panel')];
+ panels.forEach(card=>{
+  card.hidden=!(b.dataset.filter==='all'||card.dataset.type===b.dataset.filter);});
+ const visible=panels.filter(card=>!card.hidden);
+ if(visible.length&&!visible.some(card=>card.classList.contains('is-active'))){
+  panels.forEach(card=>card.classList.remove('is-active'));
+  visible[0].classList.add('is-active');}
 }));
+
+// room strip: hover/focus expands one panel; whole panel is the link.
+// On touch screens wider than mobile layout, first tap expands, second tap opens the room.
+document.querySelectorAll('.room-strip').forEach(strip=>{
+ const panels=[...strip.querySelectorAll('.room-panel')];
+ const activate=panel=>panels.forEach(p=>p.classList.toggle('is-active',p===panel));
+ panels.forEach(panel=>{
+  panel.addEventListener('mouseenter',()=>{
+   if(window.matchMedia('(hover:hover)').matches)activate(panel);});
+  panel.addEventListener('focus',()=>activate(panel));
+  panel.addEventListener('click',e=>{
+   if(window.matchMedia('(hover:none)').matches&&window.innerWidth>820&&!panel.classList.contains('is-active')){
+    e.preventDefault();activate(panel);}});
+ });
+});
 
 // hero banner slider (image check, infinite loop)
 (function(){
