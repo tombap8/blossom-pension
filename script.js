@@ -21,7 +21,7 @@ document.querySelectorAll('.room-strip').forEach(strip=>{
    if(window.matchMedia('(hover:hover)').matches)activate(panel);});
   panel.addEventListener('focus',()=>activate(panel));
   panel.addEventListener('click',e=>{
-   if(window.matchMedia('(hover:none)').matches&&window.innerWidth>820&&!panel.classList.contains('is-active')){
+   if(!strip.classList.contains('special-strip')&&window.matchMedia('(hover:none)').matches&&window.innerWidth>820&&!panel.classList.contains('is-active')){
     e.preventDefault();activate(panel);}});
  });
 });
