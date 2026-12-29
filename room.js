@@ -30,8 +30,9 @@
     '<button class="room-thumb" style="background-image:url(' + src +
     ')" aria-label="사진 ' + (i + 1) + '"></button>').join('');
   document.getElementById('roomGallery').innerHTML = room.images.map((src, i) =>
-    '<img src="' + src + '" alt="' + room.name + ' 객실 사진 ' + (i + 1) +
-    '" loading="lazy">').join('');
+    '<button class="gallery-item" data-index="' + i + '" aria-label="' + room.name +
+    ' 객실 사진 ' + (i + 1) + ' 크게 보기"><img src="' + src + '" alt="' + room.name +
+    ' 객실 사진 ' + (i + 1) + '" loading="lazy"></button>').join('');
 
   const plans = {
     oneroom:
@@ -52,13 +53,68 @@
   document.getElementById('otherRooms').innerHTML = data.rooms
     .filter(r => r.id !== room.id)
     .map(r =>
-      '<article class="card"><img src="' + r.images[0] + '" alt="' + r.name + ' 객실">' +
-      '<div><h3>' + r.name + ' <small>' + r.en + '</small></h3>' +
-      '<p>' + r.type.replace('형', '') + ' · ' + r.size + ' · 기준 ' + r.base +
-      '인 / 최대 ' + r.max + '인</p>' +
-      '<p class="price">' + r.price + '</p>' +
-      '<a href="room.html?room=' + r.id + '">자세히 보기 →</a></div></article>')
+      '<a class="room-panel" href="room.html?room=' + r.id + '" aria-label="' + r.name + ' 객실 자세히 보기">' +
+      '<img src="' + r.images[0] + '" alt="' + r.name + ' 객실">' +
+      '<span class="room-shade"></span>' +
+      '<span class="room-info"><span class="room-en">' + r.en + '</span>' +
+      '<span class="room-name">' + r.name + '</span>' +
+      '<span class="room-spec"><span>' + r.type + ' · ' + r.size + '</span><br>' +
+      '<span>기준 ' + r.base + '인</span> <span>/ 최대 ' + r.max + '인</span></span>' +
+      '<span class="room-more"><span class="room-desc">' + r.desc + '</span>' +
+      '<span class="room-price">' + r.price + '</span>' +
+      '<span class="room-cta">객실 보기 <span class="room-arrow" aria-hidden="true">→</span></span>' +
+      '</span></span></a>')
     .join('');
+
+  // 객실 미리보기 라이트박스: 클릭하면 전체 화면, 화살표·스와이프·키보드로 넘기기
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCount = document.getElementById('lightboxCount');
+  let lightboxIndex = 0;
+  let lastFocus = null;
+  function showLightbox(i) {
+    lightboxIndex = (i + room.images.length) % room.images.length;
+    lightboxImg.src = room.images[lightboxIndex];
+    lightboxImg.alt = room.name + ' 객실 사진 ' + (lightboxIndex + 1);
+    lightboxCount.textContent = (lightboxIndex + 1) + ' / ' + room.images.length;
+    [lightboxIndex - 1, lightboxIndex + 1].forEach(n => {
+      const pre = new Image();
+      pre.src = room.images[(n + room.images.length) % room.images.length];
+    });
+  }
+  function openLightbox(i) {
+    lastFocus = document.activeElement;
+    showLightbox(i);
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lightboxClose').focus();
+  }
+  function closeLightbox() {
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll('.gallery-item').forEach(btn =>
+    btn.addEventListener('click', () => openLightbox(Number(btn.dataset.index))));
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  document.getElementById('lightboxPrev').addEventListener('click', () => showLightbox(lightboxIndex - 1));
+  document.getElementById('lightboxNext').addEventListener('click', () => showLightbox(lightboxIndex + 1));
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', e => {
+    if (lightbox.hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === 'ArrowLeft') showLightbox(lightboxIndex - 1);
+    else if (e.key === 'ArrowRight') showLightbox(lightboxIndex + 1);
+  });
+  let touchX = null;
+  lightbox.addEventListener('pointerdown', e => { touchX = e.clientX; });
+  lightbox.addEventListener('pointerup', e => {
+    if (touchX === null) return;
+    const dx = e.clientX - touchX;
+    touchX = null;
+    if (dx <= -50) showLightbox(lightboxIndex + 1);
+    else if (dx >= 50) showLightbox(lightboxIndex - 1);
+  });
 
   // 슬라이더 초기화(script.js)는 렌더링이 끝난 뒤에 불러온다
   const s = document.createElement('script');
